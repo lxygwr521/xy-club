@@ -1,3 +1,5 @@
+# Copy this file to application.yml in this directory before building or running.
+# Fill in the local settings or provide the referenced environment variables.
 server:
   port: 5000
 spring:
@@ -29,10 +31,10 @@ spring:
           filters:
             - StripPrefix=1
   redis:
-    database: 1
-    host: 182.92.176.188
-    port: 6379
-    password: jichi1234
+    database: ${XYCLUB_REDIS_DATABASE:1}
+    host: ${XYCLUB_REDIS_HOST:localhost}
+    port: ${XYCLUB_REDIS_PORT:6379}
+    password: ${XYCLUB_REDIS_PASSWORD:}
     timeout: 2s
     lettuce:
       pool:
@@ -46,6 +48,6 @@ sa-token:
   active-timeout: -1
   is-concurrent: true
   is-share: true
-  token-style: random-32
+  token-style: simple-uuid
   is-log: true
   token-prefix: xyclub

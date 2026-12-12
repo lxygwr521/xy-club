@@ -1,0 +1,61 @@
+# Copy this file to application.yml in this directory before building or running.
+# Fill in the local settings or provide the referenced environment variables.
+server:
+  port: 3000
+spring:
+  datasource:
+    username: ${XYCLUB_MYSQL_USERNAME}
+    password: ${XYCLUB_MYSQL_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${XYCLUB_MYSQL_URL}
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 20
+      min-idle: 20
+      max-active: 100
+      max-wait: 60000
+      stat-view-servlet:
+        enabled: false
+        url-pattern: /druid/*
+        login-username: ${DRUID_MONITOR_USERNAME:}
+        login-password: ${DRUID_MONITOR_PASSWORD:}
+      filter:
+        stat:
+          enabled: true
+          slow-sql-millis: 2000
+          log-slow-sql: true
+        wall:
+          enabled: true
+        config:
+          enabled: false
+  redis:
+    database: ${XYCLUB_REDIS_DATABASE:0}
+    host: ${XYCLUB_REDIS_HOST:localhost}
+    port: ${XYCLUB_REDIS_PORT:6379}
+    password: ${XYCLUB_REDIS_PASSWORD:}
+    timeout: 2s
+    lettuce:
+      pool:
+        max-active: 200
+        max-wait: -1ms
+        max-idle: 10
+        min-idle: 0
+logging:
+  config: classpath:log4j2-spring.xml
+es:
+  cluster:
+    esConfigs:
+      - name: es
+        nodes: ${ELASTICSEARCH_NODES:localhost:9200}
+xxl:
+  job:
+    admin:
+      addresses: ${XXL_JOB_ADMIN_ADDRESSES:http://localhost:8080/xxl-job-admin}
+    accessToken: ${XXL_JOB_ACCESS_TOKEN:}
+    executor:
+      appname: ${XXL_JOB_EXECUTOR_APPNAME:xyclub-subject}
+      address:
+      ip: ${XXL_JOB_EXECUTOR_IP:}
+      port: 9999
+      logpath: ${XXL_JOB_LOG_PATH:./log/xxl-job}
+      logretentiondays: 30

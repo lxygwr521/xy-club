@@ -5,6 +5,7 @@ import com.xyclub.wx.handler.WxChatMsgHandler;
 import com.xyclub.wx.utils.MessageUtil;
 import com.xyclub.wx.utils.SHA1;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +23,8 @@ import java.util.Objects;
 @Slf4j
 public class CallBackController {
 
-    private static final String token = "adwidhaidwoaid";
+    @Value("${wechat.callback.token}")
+    private String token;
 
     @Resource
     private WxChatMsgFactory wxChatMsgFactory;

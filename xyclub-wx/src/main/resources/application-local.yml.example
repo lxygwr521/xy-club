@@ -1,0 +1,22 @@
+# Copy this file to application.yml in this directory before building or running.
+# Fill in the local settings or provide the referenced environment variables.
+# Set WECHAT_CALLBACK_TOKEN to the token configured on the WeChat platform.
+server:
+  port: 3012
+spring:
+  redis:
+    database: ${XYCLUB_REDIS_DATABASE:1}
+    host: ${XYCLUB_REDIS_HOST:localhost}
+    port: ${XYCLUB_REDIS_PORT:6379}
+    password: ${XYCLUB_REDIS_PASSWORD:}
+    timeout: 2s
+    lettuce:
+      pool:
+        max-active: 200
+        max-wait: -1ms
+        max-idle: 10
+        min-idle: 0
+
+wechat:
+  callback:
+    token: ${WECHAT_CALLBACK_TOKEN}

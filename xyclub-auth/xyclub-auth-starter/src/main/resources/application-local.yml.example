@@ -1,23 +1,24 @@
+# Copy this file to application.yml in this directory before building or running.
+# Fill in the local settings or provide the referenced environment variables.
 server:
   port: 3011
 spring:
   datasource:
-    username: root
-    password: qvQP7MBvSkbyGzLzlRaPp9swmOmkqdVkVgBNPQF7pMlImathGYopQcWR2CuZMZAkL1xrDHwut9Hbr2TZ4qmr2Q==
+    username: ${XYCLUB_MYSQL_USERNAME}
+    password: ${XYCLUB_MYSQL_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/xy-club?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: ${XYCLUB_MYSQL_URL}
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
       initial-size: 20
       min-idle: 20
-      connectionProperties: config.decrypt=true;config.decrypt.key=${publicKey};
       max-active: 100
       max-wait: 60000
       stat-view-servlet:
-        enabled: true
+        enabled: false
         url-pattern: /druid/*
-        login-username: admin
-        login-password: 123456
+        login-username: ${DRUID_MONITOR_USERNAME:}
+        login-password: ${DRUID_MONITOR_PASSWORD:}
       filter:
         stat:
           enabled: true
@@ -26,12 +27,12 @@ spring:
         wall:
           enabled: true
         config:
-          enabled: true
+          enabled: false
   redis:
-    database: 1
-    host: 182.92.176.188
-    port: 6379
-    password: jichi1234
+    database: ${XYCLUB_REDIS_DATABASE:1}
+    host: ${XYCLUB_REDIS_HOST:localhost}
+    port: ${XYCLUB_REDIS_PORT:6379}
+    password: ${XYCLUB_REDIS_PASSWORD:}
     timeout: 2s
     lettuce:
       pool:
@@ -39,7 +40,6 @@ spring:
         max-wait: -1ms
         max-idle: 10
         min-idle: 0
-publicKey: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAMJzo9TiSuOGAMR2Zma25lWdtR1oxq6RcZYnWE9vcYLNKxUOkBlvSfMrbS25KtlJi+hIzikfCoyTDB0VI5gB3Q8CAwEAAQ==
 logging:
   config: classpath:log4j2-spring.xml
 sa-token:
@@ -48,6 +48,6 @@ sa-token:
   active-timeout: -1
   is-concurrent: true
   is-share: true
-  token-style: random-32
+  token-style: simple-uuid
   is-log: true
   token-prefix: xyclub
